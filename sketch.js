@@ -809,6 +809,36 @@ const sketch = p => {
     p.fill(textColor - 100);
     p.text(creditText2, nameX + nameWidth, nameY);
     
+    // Repository link below credits
+    const repoText = 'Repository';
+    p.textSize(10);
+    const repoWidth = p.textWidth(repoText);
+    const repoX = centerX - repoWidth / 2;
+    const repoY = creditsY + 5;
+    
+    // Check if mouse is hovering over repo link
+    const isHoveringRepo = p.mouseX >= repoX && p.mouseX <= repoX + repoWidth &&
+                          p.mouseY >= repoY - 8 && p.mouseY <= repoY + 8;
+    
+    // Change cursor to pointer when hovering
+    if (isHoveringRepo && showHomePage && !hasStartedDrawing) {
+      p.cursor(p.HAND);
+    }
+    
+    // Draw repo link with underline and different color when hovering
+    if (isHoveringRepo) {
+      p.fill(textColor - 60); // Lighter when hovering
+    } else {
+      p.fill(textColor - 120);
+    }
+    p.text(repoText, repoX, repoY);
+    
+    // Draw underline on repo link
+    p.stroke(isHoveringRepo ? textColor - 60 : textColor - 120);
+    p.strokeWeight(1);
+    p.line(repoX, repoY + 2, repoX + repoWidth, repoY + 2);
+    p.noStroke();
+    
     p.pop();
   }
 
@@ -824,7 +854,7 @@ const sketch = p => {
       return; // Exit immediately - don't trigger drawing or any other actions
     }
     
-    // Check if clicking on portfolio link (Marlon's name) (only on home page)
+    // Check if clicking on portfolio link (Marlon's name) or repo link (only on home page)
     if (showHomePage && !hasStartedDrawing) {
       const centerX = p.width / 2;
       const creditsY = p.height - 20;
@@ -845,9 +875,27 @@ const sketch = p => {
       const linkTop = nameY - 8;
       const linkBottom = nameY + 8;
       
+      // Check portfolio link
       if (p.mouseX >= linkLeft && p.mouseX <= linkRight &&
           p.mouseY >= linkTop && p.mouseY <= linkBottom) {
         window.open('https://marlonbarrios.github.io/', '_blank');
+        return; // Exit early - don't trigger other actions
+      }
+      
+      // Check repository link
+      p.textSize(10);
+      const repoText = 'Repository';
+      const repoWidth = p.textWidth(repoText);
+      const repoX = centerX - repoWidth / 2;
+      const repoY = creditsY + 5;
+      const repoLeft = repoX;
+      const repoRight = repoX + repoWidth;
+      const repoTop = repoY - 8;
+      const repoBottom = repoY + 8;
+      
+      if (p.mouseX >= repoLeft && p.mouseX <= repoRight &&
+          p.mouseY >= repoTop && p.mouseY <= repoBottom) {
+        window.open('https://github.com/marlonbarrios/machine_forgetting_onlytextversion', '_blank');
         return; // Exit early - don't trigger other actions
       }
     }

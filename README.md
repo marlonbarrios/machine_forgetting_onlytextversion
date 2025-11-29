@@ -1,27 +1,38 @@
 # Machine Forgetting
 
-**Language unfolds in time • Words fade through pathways • Memory erodes • Form decays • Autoregressive sequences**
+## Traces of programmed decay and the upheavals of entropy
+
+**🔗 [Live App](https://machine-forgetting-onlytextversion.vercel.app/)**
+
+![Machine Forgetting Screenshot 2](public/mf2.png)
+
+
 
 A generative drawing tool exploring computational forgetting, context windows, autoregressive sequences, and the traces of programmed decay. Draw with AI-generated text that fades over time, creating ephemeral visual traces of language and memory.
 
-Powered by Replicate (GPT-OSS-20B) and p5.js.
+**Powered by:** Replicate (GPT-OSS-20B) and p5.js
 
-Concept and development by [Marlon Barrios Solano](https://marlonbarrios.github.io/)
+**Concept and development by:** [Marlon Barrios Solano](https://marlonbarrios.github.io/)
 
-## Concept
+**Repository:** [https://github.com/marlonbarrios/machine_forgetting_onlytextversion](https://github.com/marlonbarrios/machine_forgetting_onlytextversion)
+
+## About the Project
+
+### Concept
 
 **Machine Forgetting** is an interactive drawing tool that generates text in the style of Samuel Beckett - sparse, minimal, repetitive, existential - focused on computational dissipation, autoregressive processes, and the inevitability of forgetting in computation. 
 
 The generated text becomes the medium for drawing. As you move your mouse, letters are drawn along your path, creating visual traces that fade over time, mirroring the concept of computational forgetting and memory decay.
 
-## Features
+
+![Machine Forgetting Screenshot 1](public/mf1.png)
+## Features & Capabilities
 
 ### Text Generation
 - **Replicate GPT-OSS-20B**: Uses Replicate's streaming API for text generation
 - **Beckett-Style Generation**: Texts are generated in Samuel Beckett's sparse, existential style
 - **Computational Themes**: All texts explore forgetting in computation, context windows, autoregressive sequences, token limits, and memory constraints
-- **Automatic Generation**: Text is automatically generated on startup and every 60 seconds
-- **Manual Generation**: Press SPACE to generate new text at any time
+- **Manual Generation**: Press SPACE to generate new text (text is only generated when you press the space bar)
 
 ### Multi-Language Support
 - **27 Languages Available**: English, Spanish, French, German, Italian, Portuguese, Japanese, Chinese, Korean, Arabic, Turkish, Russian, Dutch, Polish, Swedish, Norwegian, Danish, Finnish, Greek, Hebrew, Ukrainian, Catalan, Vietnamese, Indonesian, Czech, Romanian, Hungarian
@@ -36,12 +47,15 @@ The generated text becomes the medium for drawing. As you move your mouse, lette
 - **Angle Distortion**: Use arrow keys (up/down) to adjust text angle distortion
 - **Letter Lifespan**: Each drawn letter has a 15-second lifespan before fading away
 
+
+
 ### Visual Elements
 - **Home Page**: Landing page with title, subtitle, and instructions
 - **Dark/Light Mode**: Toggle between light and dark color schemes (top left button)
 - **Status Indicators**: Shows text generation status at the bottom of the screen
 - **Home Button**: Return to the landing page and reset the canvas (top right, after first generation)
 - **Language Menu**: Select language from dropdown menu (top right on home page)
+- **Repository Link**: Click "View on GitHub" in the footer to visit the project repository
 
 ### Interaction
 - **SPACE**: Generate new text and hide home page
@@ -52,7 +66,7 @@ The generated text becomes the medium for drawing. As you move your mouse, lette
 - **S**: Save the current drawing as PNG
 - **DELETE/BACKSPACE**: Clear the canvas
 
-## Setup
+## Installation & Setup
 
 ### Prerequisites
 - Node.js (version 16 or later recommended)
@@ -62,8 +76,8 @@ The generated text becomes the medium for drawing. As you move your mouse, lette
 
 1. Clone the repository:
 ```bash
-git clone <repository-url>
-cd entropic2_haiku-mondrian
+git clone https://github.com/marlonbarrios/machine_forgetting_onlytextversion.git
+cd machine_forgetting_onlytextversion
 ```
 
 2. Install dependencies:
@@ -94,12 +108,12 @@ npm run dev:all
 
 6. Open your browser to `http://localhost:5173/`
 
-## How to Use
+## Usage Guide
 
 ### Getting Started
 1. **Select Language**: Use the dropdown menu on the top right of the landing page to select your preferred language
 2. **Toggle Theme** (optional): Use the dark/light mode button in the top left to switch color schemes
-3. **Generate Text**: Text is automatically generated on startup, or press **SPACE** to generate new text
+3. **Generate Text**: Press **SPACE** to generate new text (text is only generated when you press the space bar)
 4. **Start Drawing**: Once text is ready, click and drag with your mouse to draw with the generated text
 
 ### Drawing
@@ -108,6 +122,8 @@ npm run dev:all
 - **Fading Traces**: Letters fade over 15 seconds, creating ephemeral traces
 - **Continuous Drawing**: Keep drawing to create layered, overlapping text traces
 
+![Machine Forgetting Screenshot 3](public/mf3.png)
+
 ### Controls
 - **SPACE**: Generate new text
 - **Arrow UP/DOWN**: Adjust angle distortion of text
@@ -115,7 +131,7 @@ npm run dev:all
 - **DELETE/BACKSPACE**: Clear canvas
 - **Home Button** (⌂): Return to landing page and reset
 
-## Technologies Used
+## Technology Stack
 
 - **p5.js**: Creative coding framework for drawing and interaction
 - **Replicate**: GPT-OSS-20B model for text generation via streaming API
@@ -123,7 +139,7 @@ npm run dev:all
 - **Vite**: Development server and build tool
 - **Node.js**: Backend runtime for the proxy server
 
-## Technical Details
+## Technical Documentation
 
 ### Architecture
 - **Frontend**: p5.js sketch running in the browser
@@ -142,12 +158,14 @@ npm run dev:all
 - Letters fade based on age (15-second lifespan)
 - Font size dynamically adjusts based on drawing speed
 
+![Machine Forgetting Screenshot 4](public/mf4.png)
+
 ### Language Support
 - **27 Languages**: Filtered to languages well-supported by GPT-OSS-20B
 - **Full Translations**: All UI elements, instructions, and system prompts translated
 - **Native Language Generation**: Text is generated in the selected language using native system prompts
 
-## Project Structure
+### Project Structure
 
 ```
 .
@@ -159,7 +177,7 @@ npm run dev:all
 └── .env              # Environment variables (create this)
 ```
 
-## Environment Variables
+### Environment Variables
 
 Create a `.env` file with:
 ```
@@ -171,7 +189,7 @@ Or:
 REPLICATE_API_TOKEN=your_replicate_api_token_here
 ```
 
-## Scripts
+### Available Scripts
 
 - `npm run dev` - Start Vite development server
 - `npm run server` - Start Express backend server
@@ -179,17 +197,16 @@ REPLICATE_API_TOKEN=your_replicate_api_token_here
 - `npm run build` - Build for production
 - `npm run preview` - Preview production build
 
-## Customization
+## Customization Options
 
 You can customize various aspects:
 
 - **System Prompts**: Modify the `systemPrompt` in the `translations` object for each language
 - **Letter Lifespan**: Change `letterLifespan` variable (currently 15000ms)
 - **Font Settings**: Adjust `font`, `fontSizeMin`, and `stepSize` variables
-- **Auto-Generation Interval**: Modify the interval in `p.setup()` (currently 60000ms)
 - **Visual Styling**: Modify colors, fonts, and UI elements throughout the code
 
-## Notes
+## Important Notes
 
 - The backend server must be running for text generation to work (handles CORS)
 - Text generation requires an active Replicate API token
