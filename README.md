@@ -20,7 +20,7 @@ A generative drawing tool exploring computational forgetting, context windows, a
 
 ### Concept
 
-**Machine Forgetting** is an interactive drawing tool that generates text in the style of Samuel Beckett - sparse, minimal, repetitive, existential - focused on computational dissipation, autoregressive processes, and the inevitability of forgetting in computation. 
+**Machine Forgetting** is an interactive drawing tool that generates text sparse, minimal, repetitive, existential - focused on computational dissipation, autoregressive processes, and the inevitability of forgetting in computation. 
 
 The generated text becomes the medium for drawing. As you move your mouse, letters are drawn along your path, creating visual traces that fade over time, mirroring the concept of computational forgetting and memory decay.
 

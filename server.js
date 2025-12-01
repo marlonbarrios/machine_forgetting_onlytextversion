@@ -11,6 +11,11 @@ const PORT = 3001;
 app.use(cors());
 app.use(express.json());
 
+// Health check endpoint
+app.get('/health', (req, res) => {
+  res.json({ status: 'ok', message: 'Server is running' });
+});
+
 // Check for either REPLICATE_API_TOKEN or VITE_REPLICATE_API_TOKEN
 const apiToken = process.env.REPLICATE_API_TOKEN || process.env.VITE_REPLICATE_API_TOKEN;
 
